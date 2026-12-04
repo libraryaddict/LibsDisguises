@@ -536,7 +536,7 @@ public class DisguiseListener implements Listener {
 
         // If server hitboxes are in use and the player moved more than a little
         // The runnable in Disguise also calls it, so we should ignore smaller movements
-        if (event.getFrom().distanceSquared(event.getTo()) > 0.2) {
+        if (event.getFrom().getWorld() != event.getTo().getWorld() || event.getFrom().distanceSquared(event.getTo()) > 0.2) {
             // Only fetching one disguise as we cannot modify the bounding box of multiple disguises
             Disguise disguise = DisguiseAPI.getDisguise(event.getPlayer());
 
