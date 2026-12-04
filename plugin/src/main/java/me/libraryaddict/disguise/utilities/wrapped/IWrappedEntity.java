@@ -2,6 +2,7 @@ package me.libraryaddict.disguise.utilities.wrapped;
 
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import me.libraryaddict.disguise.utilities.sounds.SoundGroup;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
@@ -33,6 +34,10 @@ public interface IWrappedEntity<E extends Entity> {
     }
 
     EntityType getType();
+
+    SoundGroup getSoundGroup();
+
+    void updateSoundGroup();
 
     boolean isOnGround();
 

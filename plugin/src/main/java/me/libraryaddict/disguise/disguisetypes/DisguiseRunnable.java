@@ -48,11 +48,14 @@ public class DisguiseRunnable {
     private int lastTicksLived = -1;
     private long lastValidCheckPassed;
     private final Double vectorY;
-    private final boolean alwaysSendVelocity, needsToUpdateMovementFrequently;
+    private final boolean alwaysSendVelocity, needsToUpdateMovementFrequently, updatesSoundGroup;
     private Vector lastRidingPosition;
 
     public DisguiseRunnable(Disguise disguise) {
         this.disguise = disguise;
+
+        DisguiseType entityType = DisguiseType.getType(disguise.getEntity());
+        updatesSoundGroup = entityType == DisguiseType.WOLF || entityType == DisguiseType.HAPPY_GHAST;
 
         switch (disguise.getType()) {
             case FIREWORK:
@@ -258,6 +261,11 @@ public class DisguiseRunnable {
 
         // WrappedEntities that don't store location are otherwise never updated, so we're updating the locations here
         DisguiseChunkTracker.updateTrackedChunk(disguise.getWrappedEntity());
+
+        if (updatesSoundGroup) {
+            // Some entities change their sounds when their metadata changes
+            disguise.getWrappedEntity().updateSoundGroup();
+        }
 
         if (++actionBarTicks % 15 == 0) {
             actionBarTicks = 0;

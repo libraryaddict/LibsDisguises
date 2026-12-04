@@ -5,6 +5,7 @@ import me.libraryaddict.disguise.LibsDisguises;
 import me.libraryaddict.disguise.utilities.DisguiseUtilities;
 import me.libraryaddict.disguise.utilities.reflection.NmsVersion;
 import me.libraryaddict.disguise.utilities.sounds.DisguiseChunkTracker;
+import me.libraryaddict.disguise.utilities.sounds.SoundGroup;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -24,6 +25,7 @@ public class WrappedEntity<E extends Entity> extends BaseEntity<E> {
     private volatile Boolean onGround;
     protected volatile List<Entity> passengers;
     private volatile Vector velocity;
+    private volatile SoundGroup soundGroup;
     private Boolean valid;
 
     public WrappedEntity(E entity) {
@@ -70,6 +72,24 @@ public class WrappedEntity<E extends Entity> extends BaseEntity<E> {
     }
 
     @Override
+    public SoundGroup getSoundGroup() {
+        if (soundGroup != null) {
+            return soundGroup;
+        }
+
+        if (LibsDisguises.getScheduler().isOwnedByCurrentRegion(getEntity())) {
+            return SoundGroup.getGroup(getEntity());
+        }
+
+        return SoundGroup.getGroup(type.name());
+    }
+
+    @Override
+    public void updateSoundGroup() {
+        this.soundGroup = SoundGroup.getGroup(getEntity());
+    }
+
+    @Override
     public boolean isOnGround() {
         if (this.onGround != null) {
             return this.onGround;
@@ -111,6 +131,7 @@ public class WrappedEntity<E extends Entity> extends BaseEntity<E> {
 
         updateLocation();
         updatePassengers();
+        updateSoundGroup();
     }
 
     @Override
