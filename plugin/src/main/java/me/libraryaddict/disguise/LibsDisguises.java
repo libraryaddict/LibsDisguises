@@ -301,6 +301,7 @@ public class LibsDisguises extends JavaPlugin {
             runBackendStuff();
 
             verboseLog("Loading the bulky configs...");
+            saveDefaultDisguisesYaml();
             DisguiseConfig.loadConfig();
 
             verboseLog("Registering the listeners...");
@@ -325,6 +326,12 @@ public class LibsDisguises extends JavaPlugin {
             }
 
             throw throwable;
+        }
+    }
+
+    private void saveDefaultDisguisesYaml() {
+        if (!new File(getDataFolder(), "configs/disguises.yml").exists()) {
+            saveResource("configs/disguises.yml", false);
         }
     }
 
