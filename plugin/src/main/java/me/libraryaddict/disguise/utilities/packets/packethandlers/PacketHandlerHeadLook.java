@@ -89,6 +89,7 @@ public class PacketHandlerHeadLook implements IPacketHandler<WrapperPlayServerEn
             case DROPPED_ITEM:
             case EVOKER_FANGS:
             case SNOWBALL:
+            case ICE_BALL:
             case PAINTING:
             case PRIMED_TNT:
                 if ((pitchLock == null || yawLock == null) && packet.getHeadYaw() == 0 && entity.getVelocity().lengthSquared() > 0) {

@@ -142,6 +142,8 @@ public enum DisguiseType {
 
     @NmsAddedIn(NmsVersion.v1_19_R1) FROG,
 
+    @NmsAddedIn(NmsVersion.v26_R4) FROSTBITE,
+
     GHAST,
 
     GIANT,
@@ -161,6 +163,8 @@ public enum DisguiseType {
     HORSE,
 
     HUSK,
+
+    @NmsAddedIn(NmsVersion.v26_R4) ICE_BALL,
 
     ILLUSIONER,
 

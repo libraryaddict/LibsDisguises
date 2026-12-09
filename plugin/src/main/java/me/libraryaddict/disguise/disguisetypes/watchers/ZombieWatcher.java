@@ -44,6 +44,17 @@ public class ZombieWatcher extends InsentientWatcher {
         sendData(MetaIndex.ZOMBIE_CONVERTING_DROWNED, converting);
     }
 
+    @NmsAddedIn(NmsVersion.v26_R4)
+    public boolean isConvertingFreezing() {
+        return getData(MetaIndex.ZOMBIE_CONVERTING_FROSTBITE);
+    }
+
+    @NmsAddedIn(NmsVersion.v26_R4)
+    @MethodDescription("If the zombie is shaking from freezing")
+    public void setConvertingFreezing(boolean converting) {
+        sendData(MetaIndex.ZOMBIE_CONVERTING_FROSTBITE, converting);
+    }
+
     @Deprecated
     @NmsRemovedIn(NmsVersion.v1_14)
     public boolean isAggressive() {

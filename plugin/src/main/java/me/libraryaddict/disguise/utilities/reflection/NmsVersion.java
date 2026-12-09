@@ -35,6 +35,7 @@ public enum NmsVersion {
     v26_R1("26.1", "26.1.1", "26.1.2"),
     v26_R2("26.2"),
     v26_R3("26.3"),
+    v26_R4("26.4"),
     UNSUPPORTED(false, "N/A");
 
     private final int deprecationStatus;

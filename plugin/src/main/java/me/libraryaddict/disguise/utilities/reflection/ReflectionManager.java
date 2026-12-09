@@ -1332,6 +1332,7 @@ public class ReflectionManager {
                     watcherClass = SpiderWatcher.class;
                     break;
                 case PIG_ZOMBIE:
+                case FROSTBITE:
                 case HUSK:
                 case DROWNED:
                 case ZOMBIFIED_PIGLIN:

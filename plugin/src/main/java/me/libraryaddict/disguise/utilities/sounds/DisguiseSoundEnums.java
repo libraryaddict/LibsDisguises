@@ -199,6 +199,9 @@ public class DisguiseSoundEnums {
             .setIdle("entity.frog.ambient")
             .setIgnored("entity.frog.eat", "entity.frog.lay_spawn", "entity.frog.long_jump", "entity.frog.tongue");
 
+        register("FROSTBITE").setHurt("entity.frostbite.hurt").setDeath("entity.frostbite.death").setStep("entity.frostbite.step")
+            .setIdle("entity.frostbite.ambient").setIgnored("entity.frostbite.converted_to_zombie", "entity.frostbite.throw");
+
         register("GHAST").setHurt("entity.ghast.hurt").setDeath("entity.ghast.death").setIdle("entity.ghast.ambient")
             .setIgnored("entity.player.small_fall", "entity.ghast.shoot", "entity.player.big_fall", "entity.ghast.scream",
                 "entity.ghast.warn");

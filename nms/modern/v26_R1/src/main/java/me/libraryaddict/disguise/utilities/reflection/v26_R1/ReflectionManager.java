@@ -129,4 +129,9 @@ public class ReflectionManager extends ReflectionManagerLayered {
     public net.minecraft.world.entity.EntityType getEntityType(EntityType entityType) {
         return CraftEntityType.bukkitToMinecraft(entityType);
     }
+
+    @Override
+    public void setImpulse(Entity entity) {
+        ((CraftEntity) entity).getHandle().needsSync = true;
+    }
 }

@@ -1086,6 +1086,9 @@ public class MetaIndex<Y> {
     @NmsAddedIn(NmsVersion.v1_13)
     public static MetaIndex<Boolean> ZOMBIE_CONVERTING_DROWNED = new MetaIndex<>(ZombieWatcher.class, 3, false);
 
+    @NmsAddedIn(NmsVersion.v26_R4)
+    public static MetaIndex<Boolean> ZOMBIE_CONVERTING_FROSTBITE = new MetaIndex<>(ZombieWatcher.class, 4, false);
+
     public static MetaIndex<ZombieNautilusVariant> ZOMBIE_NAUTILUS_VARIANT =
         new MetaIndex<>(ZombieNautilusWatcher.class, 0, ZombieNautilusVariants.TEMPERATE);
 
