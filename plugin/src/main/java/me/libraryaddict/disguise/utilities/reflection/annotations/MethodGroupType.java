@@ -7,19 +7,21 @@ import java.util.Arrays;
 
 @Getter
 public enum MethodGroupType {
-    NO_LOOK(DisguiseType.AREA_EFFECT_CLOUD, DisguiseType.DRAGON_FIREBALL, DisguiseType.DROPPED_ITEM, DisguiseType.EGG,
-        DisguiseType.ENDER_CRYSTAL, DisguiseType.ENDER_PEARL, DisguiseType.ENDER_SIGNAL, DisguiseType.FALLING_BLOCK, DisguiseType.FIREBALL,
-        DisguiseType.FIREWORK, DisguiseType.FISHING_HOOK, DisguiseType.LEASH_HITCH, DisguiseType.MARKER, DisguiseType.PRIMED_TNT,
-        DisguiseType.SHULKER, DisguiseType.SMALL_FIREBALL, DisguiseType.SNOWBALL, DisguiseType.ICE_BALL, DisguiseType.SPLASH_POTION,
-        DisguiseType.THROWN_EXP_BOTTLE),
+    NO_LOOK(DisguiseType.AREA_EFFECT_CLOUD, DisguiseType.BREEZE_WIND_CHARGE, DisguiseType.DRAGON_FIREBALL, DisguiseType.DROPPED_ITEM,
+        DisguiseType.EGG, DisguiseType.ENDER_CRYSTAL, DisguiseType.ENDER_PEARL, DisguiseType.ENDER_SIGNAL, DisguiseType.EXPERIENCE_ORB,
+        DisguiseType.FALLING_BLOCK, DisguiseType.FIREBALL, DisguiseType.FIREWORK, DisguiseType.FISHING_HOOK, DisguiseType.ICE_BALL,
+        DisguiseType.INTERACTION, DisguiseType.LEASH_HITCH, DisguiseType.LINGERING_POTION, DisguiseType.MARKER,
+        DisguiseType.OMINOUS_ITEM_SPAWNER, DisguiseType.PRIMED_TNT, DisguiseType.SHULKER, DisguiseType.SMALL_FIREBALL,
+        DisguiseType.SNOWBALL, DisguiseType.SPLASH_POTION, DisguiseType.THROWN_EXP_BOTTLE, DisguiseType.WIND_CHARGE),
 
-    EQUIPPABLE(DisguiseType.ARMOR_STAND, DisguiseType.DROWNED, DisguiseType.FROSTBITE, DisguiseType.GIANT, DisguiseType.HUSK,
-        DisguiseType.MODDED_LIVING, DisguiseType.MODDED_MISC, DisguiseType.PIG_ZOMBIE, DisguiseType.PIGLIN, DisguiseType.PIGLIN_BRUTE,
-        DisguiseType.PLAYER, DisguiseType.SKELETON, DisguiseType.STRAY, DisguiseType.WITHER_SKELETON, DisguiseType.ZOMBIE),
+    EQUIPPABLE(DisguiseType.ARMOR_STAND, DisguiseType.BOGGED, DisguiseType.DROWNED, DisguiseType.FROSTBITE, DisguiseType.GIANT,
+        DisguiseType.HUSK, DisguiseType.MANNEQUIN, DisguiseType.MODDED_LIVING, DisguiseType.MODDED_MISC, DisguiseType.PARCHED,
+        DisguiseType.PIG_ZOMBIE, DisguiseType.PIGLIN, DisguiseType.PIGLIN_BRUTE, DisguiseType.PLAYER, DisguiseType.SKELETON,
+        DisguiseType.STRAY, DisguiseType.WITHER_SKELETON, DisguiseType.ZOMBIE, DisguiseType.ZOMBIE_VILLAGER),
 
-    HOLDABLE(EQUIPPABLE, DisguiseType.ENDERMAN, DisguiseType.EVOKER, DisguiseType.ILLUSIONER, DisguiseType.IRON_GOLEM,
-        DisguiseType.PILLAGER, DisguiseType.RAVAGER, DisguiseType.VEX, DisguiseType.VINDICATOR, DisguiseType.WANDERING_TRADER,
-        DisguiseType.WITCH, DisguiseType.ZOMBIE_VILLAGER, DisguiseType.VILLAGER),
+    HOLDABLE(EQUIPPABLE, DisguiseType.ALLAY, DisguiseType.COPPER_GOLEM, DisguiseType.DOLPHIN, DisguiseType.ENDERMAN, DisguiseType.EVOKER,
+        DisguiseType.FOX, DisguiseType.ILLUSIONER, DisguiseType.PANDA, DisguiseType.PILLAGER, DisguiseType.VEX, DisguiseType.VILLAGER,
+        DisguiseType.VINDICATOR, DisguiseType.WANDERING_TRADER, DisguiseType.WITCH),
 
     NONE();
 
