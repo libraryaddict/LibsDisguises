@@ -1011,7 +1011,7 @@ public abstract class Disguise {
     @Deprecated
     public Disguise setViewSelfDisguise(boolean viewSelfDisguise) {
         if (viewSelfDisguise && !isTallDisguisesVisible() && isTallDisguise()) {
-            if (getTallSelfDisguise().isScaled() && canScaleDisguise() && !isPlayerDisguise()) {
+            if (getTallSelfDisguise().isScaled() && canScaleDisguise()) {
                 adjustTallSelfDisguiseScale();
             } else {
                 viewSelfDisguise = false;
