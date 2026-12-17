@@ -1013,9 +1013,10 @@ public abstract class Disguise {
         if (viewSelfDisguise && !isTallDisguisesVisible() && isTallDisguise()) {
             if (getTallSelfDisguise().isScaled() && canScaleDisguise() && !isPlayerDisguise()) {
                 adjustTallSelfDisguiseScale();
-            } else {
+            }/* else {
+                // Removed due to permanently hiding self disguises for player disguises
                 viewSelfDisguise = false;
-            }
+            }*/
         }
 
         if (isSelfDisguiseVisible() == viewSelfDisguise || !DisguiseConfig.isViewDisguises()) {
