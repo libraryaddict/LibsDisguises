@@ -767,14 +767,17 @@ public class DisguiseListener implements Listener {
             }
         } else if (from.getWorld() != to.getWorld()) {
             // Stupid hack to fix worldswitch invisibility bug & paper packet bug
-            final Disguise disguise = DisguiseAPI.getDisguise(event.getPlayer());
+            final boolean viewSelfToggled = DisguiseAPI.isViewSelfToggled(event.getPlayer());
 
-            if (disguise != null && disguise.isSelfDisguiseVisible()) {
-                disguise.setViewSelfDisguise(false);
-
-                LibsDisguises.getScheduler().entity(event.getPlayer()).runDelayed(task -> {
-                    disguise.setViewSelfDisguise(true);
-                }, 20);
+            if (viewSelfToggled) {
+                final Disguise disguise = DisguiseAPI.getDisguise(event.getPlayer());
+                if (disguise != null && disguise.isSelfDisguiseVisible()) {
+                    disguise.setViewSelfDisguise(false);
+                    
+                    LibsDisguises.getScheduler().entity(event.getPlayer()).runDelayed(task -> {
+                        disguise.setViewSelfDisguise(true);
+                    }, 20);
+                }
             }
         }
     }
@@ -851,14 +854,17 @@ public class DisguiseListener implements Listener {
             }
         } else {
             // Stupid hack to fix worldswitch invisibility bug & paper packet bug
-            final Disguise disguise = DisguiseAPI.getDisguise(event.getPlayer());
+            final boolean viewSelfToggled = DisguiseAPI.isViewSelfToggled(event.getPlayer());
 
-            if (disguise != null && disguise.isSelfDisguiseVisible()) {
-                disguise.setViewSelfDisguise(false);
-
-                LibsDisguises.getScheduler().entity(event.getPlayer()).runDelayed(task -> {
-                    disguise.setViewSelfDisguise(true);
-                }, 20);
+            if (viewSelfToggled) {
+                final Disguise disguise = DisguiseAPI.getDisguise(event.getPlayer());
+                if (disguise != null && disguise.isSelfDisguiseVisible()) {
+                    disguise.setViewSelfDisguise(false);
+                    
+                    LibsDisguises.getScheduler().entity(event.getPlayer()).runDelayed(task -> {
+                        disguise.setViewSelfDisguise(true);
+                    }, 20);
+                }
             }
         }
     }
