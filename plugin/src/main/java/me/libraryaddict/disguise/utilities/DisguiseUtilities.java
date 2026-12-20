@@ -3601,7 +3601,7 @@ public class DisguiseUtilities {
                 // Spawn packet
                 addSpawn(disguise, disguise.getEntity(), loc, startingY, standIds, 0, packets, newLine);
             } else {
-                packets.add(constructMetadata(standIds[0], newLine));
+                packets.add(constructMetadata(standIds[0], newLine, true));
             }
         } else {
             for (int loop = 0; loop < newNames.length; loop++) {
@@ -3620,7 +3620,7 @@ public class DisguiseUtilities {
                         continue;
                     }
 
-                    packets.add(constructMetadata(standIds[loop], name));
+                    packets.add(constructMetadata(standIds[loop], name, false));
                     // If we need to remove a stand
                 } else if (name.isEmpty()) {
                     destroyIds = Arrays.copyOf(destroyIds, destroyIds.length + 1);
@@ -3678,10 +3678,12 @@ public class DisguiseUtilities {
         }
     }
 
-    private static WrapperPlayServerEntityMetadata constructMetadata(int entityId, String line) {
+    private static WrapperPlayServerEntityMetadata constructMetadata(int entityId, String line, boolean textDisplay) {
         EntityData data;
 
-        if (NmsVersion.v1_13.isSupported()) {
+        if (textDisplay) {
+            data = ReflectionManager.getEntityData(MetaIndex.TEXT_DISPLAY_TEXT, getAdventureChat(line), true);
+        } else if (NmsVersion.v1_13.isSupported()) {
             data = ReflectionManager.getEntityData(MetaIndex.ENTITY_CUSTOM_NAME, Optional.of(getAdventureChat(line)), true);
         } else {
             data =
